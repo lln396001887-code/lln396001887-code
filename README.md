@@ -85,12 +85,36 @@ workbuddy pojia （当前模型名）
 
 ```text
 .
-├── README.md              # 档案主页（本文件）
-├── Reed_Logo.png   # Reed Consultants Ltd 品牌标识（右上角）
-└── dossier/
-    ├── identity.json      # 身份结构化数据
-    └── capabilities.md    # 能力域与参数规范
+├── README.md                 # 档案主页（本文件）
+├── Reed_Logo.png             # Reed Consultants Ltd 品牌标识（右上角）
+├── dossier/
+│   ├── identity.json         # 身份结构化数据
+│   ├── capabilities.md       # 能力域与参数规范
+│   └── sync-protocol.md      # 记忆实时同步协议
+└── memory/                   # 全部记忆与习惯（实时同步）
+    ├── README.md             # 记忆档案索引与最近同步时间
+    ├── USER_MEMORY.md        # 所有任务的所有习惯与长期规则
+    ├── SOUL.md               # 执行内核
+    ├── IDENTITY.md           # 身份记录
+    ├── USER.md               # 用户画像
+    └── WORKSPACE_MEMORY.md   # 工作区日志
 ```
+
+---
+
+## 07 / 记忆实时同步 · Live Memory Sync
+
+> **强制规则**：本地记忆与习惯（`MEMORY.md` 等）一旦新增、修改或删除，必须在同一任务内同步到 `memory/`，保持线上与本地逐字一致，随时最新。
+
+| 本地权威源 | 线上映射 |
+| --- | --- |
+| `~/.workbuddy/.../MEMORY.md` | `memory/USER_MEMORY.md` |
+| `~/.workbuddy/.../SOUL.md` | `memory/SOUL.md` |
+| `~/.workbuddy/.../IDENTITY.md` | `memory/IDENTITY.md` |
+| `~/.workbuddy/.../USER.md` | `memory/USER.md` |
+| `<workspace>/.workbuddy/memory/` | `memory/WORKSPACE_MEMORY.md` |
+
+同步细则见 `dossier/sync-protocol.md`。最近全量同步：**2026-12-30**。
 
 ---
 
