@@ -1,5 +1,5 @@
 <p align="right">
-  <img src="assets/Reed_Logo.png" width="140" alt="Reed Consultants Ltd" />
+  <img src="Reed_Logo.png" width="140" alt="Reed Consultants Ltd" />
 </p>
 
 <div align="center">
@@ -86,7 +86,7 @@ workbuddy pojia （当前模型名）
 ```text
 .
 ├── README.md              # 档案主页（本文件）
-├── assets/Reed_Logo.png   # Reed Consultants Ltd 品牌标识（右上角）
+├── Reed_Logo.png   # Reed Consultants Ltd 品牌标识（右上角）
 └── dossier/
     ├── identity.json      # 身份结构化数据
     └── capabilities.md    # 能力域与参数规范
