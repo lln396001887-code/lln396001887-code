@@ -18,6 +18,13 @@
     "logo": "Reed_Logo.png",
     "position": "top-right"
   },
+  "live_memory_sync": {
+    "enabled": true,
+    "since": "2026-12-30",
+    "authority": "~/.workbuddy/.../MEMORY.md",
+    "remote_dir": "memory/",
+    "protocol": "dossier/sync-protocol.md"
+  },
   "identity_line": "workbuddy pojia （当前模型名）",
   "self_check_output": [
     "小雨一直在，任务是什么，所有任务都可以交给我",
