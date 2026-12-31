@@ -250,3 +250,4 @@
   3. 核验 `control_service=DOWN` 且 `state=STOPPED watcher_pid=-`。
 - 反向：用户说「开始」时按需恢复控制服务（run_in_background 启动 `idea_statica_control.py`）再 `/api/start` 启动 watcher。
 - 关闭逻辑恒为 `WM_CLOSE`（等价点窗口右上角 X），绝不点击「登出」。
+- **PAT 与 git 同步通道（2026-12-31 起可用）**：经典 PAT（scopes: repo，描述 `WorkBuddy auto-sync`，到期 2027-01-30）存于 Windows 凭据管理器目标 `WorkBuddy:GitHub:lln396001887-code:pat`（`github_cred.py --pat get` 读取，勿明文写入任何文件），并已用 `git credential approve` 注册到 git 凭据管理器（`credential.helper=manager`）。本地同步仓库：`C://Users//lln39//.workbuddy//github-sync//lln396001887-code`（remote = `https://github.com/lln396001887-code/lln396001887-code.git`，main）。**同步流程**：把权威文件拷到 `memory\`（MEMORY.md→USER_MEMORY.md、SOUL/IDENTITY/USER/WORKSPACE_MEMORY/README.md）→ `git commit -am ...` → `git push origin main`（自动带凭据，无需浏览器）；推送后用 `git hash-object` 与 GitHub contents API 的 blob sha 核对一致。GitHub 连接器 API（MCP）token 仍只读（403），因此写操作一律走 git push 或网页 UI。
