@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2026-12-30 16:10 (GMT+13)** · 全量首次同步
+> 最近同步：**2026-12-31 23:15 (GMT+13)** · 增量更新（USER_MEMORY：GitHub 账号/自动登录凭据规则；WORKSPACE_MEMORY：Bluebeam MCP 接入）
 
 ## 文件映射 · Source Mapping
 
@@ -35,6 +35,7 @@
 - SpaceGass 接入、license 三步释放、连续梁与支座建模规范
 - Worksover Sign-off SOP、Design Feature Report 全自动流程（风区/地质/腐蚀区）
 - 「关闭」指令附加约定、IDEA StatiCa 弹窗监控
+- GitHub 账号 `lln396001887@gmail.com` + 自动登录：密码存 Windows 凭据管理器 `WorkBuddy:GitHub:lln396001887-code`（`github_cred.py get` 读取）
 
 ---
 
