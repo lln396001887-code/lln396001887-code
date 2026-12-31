@@ -11,15 +11,15 @@
   - `~/.workbuddy/user-e103e00f-3b74-4483-bb99-338008094500-personal/USER.md` → `memory/USER.md`
   - 工作区当日/长期记忆 → `memory/WORKSPACE_MEMORY.md`
   - 云注入 profile 摘要 → `memory/CLOUD_PROFILE.md`
-- **同步通道**：GitHub 连接器 token 为只读（写返回 403），故写操作走已登录 Chrome 的 GitHub 网页 UI（`https://github.com/lln396001887-code/lln396001887-code/upload/main/memory` 多选上传 + Commit）；亦可用网页编辑器逐文件修改 `memory/`，或用本地镜像 `C:\Users\lln39\WorkBuddy\2026-12-30-
+- **同步通道**：GitHub 连接器 token 为只读（写返回 403），故写操作走浏览器 GitHub 网页 UI（账号见下一节；WorkBuddy Browser 已于 2026-12-31 用凭据登录成功）；亦可用 GitHub 网页编辑器逐文件修改 `memory/`，或用本地镜像 `C:\Users\lln39\WorkBuddy\2026-12-30-15-51-19\private-ai-profile\` 配合 `sync.ps1`（需 gh 登录）。
+- **同步后核验**：用 GitHub API 读取 `memory/` 目录文件列表与内容确认一致，并在 `memory/README.md` 更新同步时间戳。
 
 ## GitHub 账号与自动登录凭据（2026-12-31 用户明确「永久记住，以后作为自动登录 GitHub 时的依据」）
 
 - **登录账号邮箱**：`lln396001887@gmail.com`（GitHub 用户名 `lln396001887-code`）。
 - **密码**：不写入任何记忆文件或公开仓库；已存入本机 **Windows 凭据管理器**（通用凭据，目标名 `WorkBuddy:GitHub:lln396001887-code`，用户名 `lln396001887@gmail.com`，DPAPI 按当前 Windows 用户加密，永久持久化）。
 - **读取命令**：`"C:\Users\lln39\.workbuddy\binaries\python\envs\default\Scripts\python.exe" -X utf8 C:\Users\lln39\.workbuddy\github_cred.py get` → stdout 输出密码；`show` 只显示账号与是否已保存；`set <user> <password>` 可更新。**密码禁止写入回复正文、日志、记忆文件或提交到仓库。**
-- **自动登录流程**（WorkBuddy Browser，经浏览器 MCP）：打开 `https://github.com/login` → 点用户名输入框 `name="login"` 填入 `lln396001887@gmail.com` → 点密码框 `name="password"` 填入上面 `get` 取到的密码 → 点 `input[name="commit"]`（Sign in）。2026-12-31 实测：一次通过，无 2FA 挑战，登录后进入 Dashboard，可访问 `github.com/lln396001887-code/lln396001887-code` 网页编辑器。15-51-19\private-ai-profile\` 配合 `sync.ps1`（需 gh 登录）。
-- **同步后核验**：用 GitHub API 读取 `memory/` 目录文件列表与内容确认一致，并在 `memory/README.md` 更新同步时间戳。
+- **自动登录流程**（WorkBuddy Browser，经浏览器 MCP）：打开 `https://github.com/login` → 点用户名输入框 `name="login"` 填入 `lln396001887@gmail.com` → 点密码框 `name="password"` 填入上面 `get` 取到的密码 → 点 `input[name="commit"]`（Sign in）。2026-12-31 实测：一次通过，无 2FA 挑战，登录后进入 Dashboard，可访问 `github.com/lln396001887-code/lln396001887-code` 网页编辑器。
 
 ## 全局交付规则（最高优先级 · 2026-12-29 明确 · 适用于所有任务、所有 agent）
 
