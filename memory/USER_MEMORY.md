@@ -1,5 +1,16 @@
 # User Memory — Luning Li
 
+## 软件操控优先级：API / MCP 优先于截图 GUI（最高优先级 · 2027-01-01 用户明确「给整个 agent 进行底部记忆」· 适用于所有任务、所有 agent、所有模型）
+
+- 当用户要求操控/使用任何一个已安装或已连接的软件（Revit、SpaceGass、IDEA StatiCa、Excel、Word、Outlook、Bluebeam、GitHub、浏览器、短信/邮箱类服务等）完成任务时，**第一步必须先做「连接能力自检」**：检查该软件是否已经连接/启用了可用的 API、MCP 或连接器。
+- **检查顺序（自上而下，命中即用）**：
+  1. 专用 MCP 工具 / 连接器：`<connector-status>` 中 `connected` 的项、`mcp__spacegass__*`、`mcp__ideastatica__*`、`mcp__bluebeam__*`、`mcp__sheetagent__*`、`mcp__github__*`、`mcp__browser__*`、`mcp__windows-mcp__*` 等（可用 `list_installed_plugins` / ToolSearch 核对）。
+  2. 软件自带 API / COM / 命令行 / 脚本接口：Excel COM、SpaceGass 本地 API（`localhost:34560`）、Revit API / pyRevit、Office editor_sdk、pikepdf / PyMuPDF / python-docx 等。
+  3. 只有 1、2 均不可用时，才允许退回到「截图 + 鼠标键盘」的 GUI 操控（windows-mcp screenshot/click、browser-use、computer use）；并在回复中注明「该软件无可用 API/MCP，改用 GUI 方式」。
+- **已连接就必须优先用 API/MCP**：只要 API/MCP 可用，必须优先、尽可能通过 API/MCP 完成任务，不得放着可用接口不用而去截屏操控电脑。
+- 软件有对应 MCP 但当前未连接/未启用（`bound:false` / `disabled`）时，先提示用户连接或启用，不要默默改走截图路线。
+- 每次开始软件操控任务前，先默念一次本规则；`~/.workbuddy/mcp.json` 与连接器状态是判定依据。
+
 ## GitHub 私人 AI 档案实时同步（最高优先级 · 2026-12-30 用户明确「从此以后所有记忆和习惯…随时保持最新」）
 
 - **唯一权威线上档案**：`https://github.com/lln396001887-code/lln396001887-code`（用户 `lln396001887-code` 的同名 public Profile README 仓库，代号 ys-pojia / 小雨）。
@@ -39,6 +50,7 @@
 - **规则 A（先查库再回答）**：只要涉及澳新（NZ/AU）结构设计、规范条文、design/template、计算表、标准详图、Council 合规的问题，**回答前必须先查此资料库索引**，确认有无可引用的现成资料；有则优先引用并给出完整路径，无再补充通用知识。
 - **规则 B（自动扩充资料库）**：**所有任务、所有模型**，只要在网上找到任何新规范或技术标准（NZS、AS/NZS、AS、BRANZ、NZ Building Code、Auckland Council / MBIE Code of Practice 等），必须下载保存到该资料库根目录对应子目录（规范类放 `28 Structural Team\Technical Library\5. STANDARDS NZ & INTERNATIONAL\1. New Zealand Standards` 或对应国家目录，BRANZ/Council 放对应库），并增量重建索引（重跑 `_LIBRARY_INDEX\build_index.py` 与 `core_summarize.py`）。
 - **核心规范位置**：`28 Structural Team\Technical Library\5. STANDARDS NZ & INTERNATIONAL\1. New Zealand Standards`（NZS/AS-NZS 主库）；`4. BUILDING CODE`；`3. BRANZ`；`24. STRUCTURAL ENGINEERING`；`11. EARTHQUAKE-STRUCTURAL`；`Civil Design Standards`；`template design 2024`；`spreadsheet design 2024`。
+- **PDF 分块 Markdown（每 100 页一个 .md）**：全库每个 PDF 按每 100 页切成一个 `.md`（markitdown 生成），命名 `<PDF名>__p001-100.md`，放在**源 PDF 同目录**；扫描件另生成说明性 stub。索引记录在 `_LIBRARY_INDEX\pdf_md_index.sqlite`（pdf_chunks 表）。检索：`python "...\_LIBRARY_INDEX\find_pdf_md.py" "关键词"`。先读对应分块 md 即可快速定位规范条文/表格，无需打开原 PDF；需要精确原文再回原 PDF 核对页码。**已完成（2027-01-01）：122,775 个 PDF → 126,899 个 .md（2,293 MB，0 缺失），其中 71,633 块为有效正文（ok）、55,251 块为扫描件 stub（需 OCR）、144 个 PDF 损坏无法打开。**
 
 ## Identity
 
