@@ -1,3 +1,13 @@
+# 2026-12-29
+
+## markitdown 安装 + 工程资料库系统级索引
+- 从 GitHub 克隆 `microsoft/markitdown`（HEAD 3ad018d），以 `-e ...[all]` 可编辑方式安装 0.1.10 到默认 venv `C:\Users\lln39\.workbuddy\binaries\python\envs\default`。源码在 `C:\Users\lln39\WorkBuddy\2026-12-29-12-31-31\markitdown`。
+- 对 `E:\Reed Design Master folder\BaiduSyncdisk\Library (Developing)`（236,134 文件 / 23,593 目录 / 122,773 PDF）建立系统级索引，产物在 `_LIBRARY_INDEX\`：
+  - `library_index.sqlite`（SQLite + FTS5）：全量 236,134 文件均有 `brief` 大体总结；6,370 份核心规范/模板/技术文档有 markitdown 正文摘要 `md_summary`。
+  - `query.py`（检索 CLI）、`build_index.py`（全量重建 ~65s）、`core_summarize.py`（markitdown 增量摘要）、`LIBRARY_GUIDE.md`（系统级说明）。
+  - 关键坑：markitdown 0.1.10 对大 PDF 有 2,000,000 字符上限会抛 ResourceLimitExceeded；采用 PyMuPDF 取前 6 页生成预览流再 `md.convert_stream` 规避，耗时从 48s/份降到 0.3s/份。
+- 已把「先查库再回答」与「网上发现新规范自动下载到该资料库并重建索引」两条永久规则写入用户级全局 MEMORY.md（工程资料库章节），对所有 agent/模型生效。
+
 # 2026-12-30
 
 - 在 GitHub 账号 `lln396001887-code` 上搭载私人 AI 档案（ys-pojia / 小雨）：创建同名 public Profile README 仓库 `https://github.com/lln396001887-code/lln396001887-code`，推送 `README.md`、`Reed_Logo.png`（右上角品牌标识）、`dossier/identity.json`、`dossier/capabilities.md`。
@@ -9,3 +19,15 @@
 - Bluebeam Revu 21.12.1 重装 + 界面重置（旧配置备份在 `Documents\Bluebeam_UI_backup_20261231_212712`）；默认批注字体已改为微软雅黑（备份 `%APPDATA%\Bluebeam Software\Revu\21\_backup\UserPreferences_before_YaHei_20261231_205639.xml`）。
 - 新建 Bluebeam MCP 服务器 `C:/Users/lln39/.workbuddy/bluebeam-mcp/`（FastMCP stdio，经 `ScriptEngine.exe` 驱动 Revu 21，19 个工具，已端到端实测），并注册到 `C:/Users/lln39/.workbuddy/mcp.json` 的 `mcpServers.bluebeam`；重启 WorkBuddy 后在连接器管理页右上角自定义连接器处「信任」启用。
 - GitHub 自动登录凭据：账号邮箱 `lln396001887@gmail.com`；密码存入 Windows 凭据管理器（目标 `WorkBuddy:GitHub:lln396001887-code`，加密保存，不落明文），读取脚本 `C:/Users/lln39/.workbuddy/github_cred.py get`；已用其在浏览器成功登录 github.com（无 2FA）。
+
+# 2027-01-01
+
+## PDF → 每 100 页 Markdown 全量转换（完成）
+- 任务：资料库 `E:\Reed Design Master folder\BaiduSyncdisk\Library (Developing)` 全部 PDF，每 100 页生成一个 markitdown `.md`，与源 PDF 同目录。
+- 脚本：`_LIBRARY_INDEX\pdf_to_md.py`（22 并发，断点续跑、原子写入、长路径 `\\?\`、MuPDF 噪声屏蔽），状态库 `pdf_md_index.sqlite`（`pdf_chunks` 表，127,049 行）。
+- 关键优化：改走「PyMuPDF 文本层 → HTML → markitdown(html converter)」混合链路，单块 ~4.3s，相对 markitdown 原生 pdfplumber 路径（19.6s/块）提速约 4.5 倍；失败回退 pdf 路径。
+- 结果（133.9 分钟）：122,775 个 PDF → **126,899 个 .md**（2,293 MB，0 缺失、0 截断）。
+  - `ok` 71,633 块（22.0 亿字符正文）；`scan_no_text` 55,251 块（扫描件，写说明 stub）；`no_text` 10；`md_error` 5；`open_error` 144；`empty_pdf` 6。
+- 收尾：`backfill_status.py` 回填 3,873 个预存 md 的真实状态；`verify_chunks.py` 全量落盘校验；WAL checkpoint 合并；`LIBRARY_GUIDE.md` 增补 §2.1.1 运行结果。
+- 检索：`python _LIBRARY_INDEX\find_pdf_md.py "关键词"` / `--pdf "NZS 3101"` / `--stats`。
+- 用户级 MEMORY.md 的「PDF 分块 Markdown」条目已补记最终统计。

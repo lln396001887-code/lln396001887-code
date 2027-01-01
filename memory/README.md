@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2027-01-01 23:25 (GMT+13)** · 增量更新（新增：软件操控 API/MCP 优先于截图 GUI 的全局规则）
+> 最近同步：**2027-01-01 23:28 (GMT+13)** · 增量更新（WORKSPACE_MEMORY 补入 2026-12-29 markitdown/资料库索引 与 2027-01-01 PDF 分块 Markdown 转换日志）
 
 ## 文件映射 · Source Mapping
 
