@@ -61,3 +61,4 @@
 - 用户原话：「我现在不希望你每次完成任务之后，都给我打开完成任务之后的文件夹了」。
 - 新规则：完成任务后不再自动打开资源管理器文件夹、也不弹 present_files 预览，只在回复正文给出产物完整路径；仅当用户当次明确说「打开文件夹 / 给我看看」才打开。
 - 已同步修订 user-level `MEMORY.md` §全局交付规则、Design Feature Report 步骤 7、`memory/README.md` 习惯索引。
+- **永久规则（2027-01-02）：编辑 SpaceGass 模型时自动对齐 Storage Folders** —— 每次编辑模型，按模型文件位置自动把 SpaceGass Settings → Storage Folders 的 Documents 设为与 Main Data 相同；SpaceGass API 无此端点，走 GUI/配置（AppData\Local\SPACE GASS\14.5\）。

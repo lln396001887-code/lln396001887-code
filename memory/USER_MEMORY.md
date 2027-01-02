@@ -204,6 +204,7 @@
 - **坐标系备忘**：SpaceGass 全局坐标 X/Z 水平、Y 竖直（verticalAxis=YAxis）。restraint code 6 位 = TX TY TZ RX RY RZ；**restraint 与 member fixity 都是 F=Fixed、R=Released**（pin = `FFFRRR`；仅 RZ 固定 = `RRRRRF`；仅 RX 固定 = `RRRFRR`；pin+RZ = `FFFRRF`；pin+RX = `FFFFRR`）。member release 释放 RY（第5位）→ my=0；释放 RZ（第6位）→ mz=0。竖向荷载下 mz 是竖向弯矩、my 是水平弯矩。
 - **读结果判扭转**：`member-end-forces` 的 mx = 局部 x（杆轴）扭矩；沿 Z 的 joist 的扭转是绕 Z（Rz）、Rx 只是弯曲转角；沿 X 的梁才是 Rx=扭转。不要把弯曲转角当扭转，先查 mx 全工况是否恒为 0 再定论。
 - **钢构件设计只做 Check，绝不做 Design（2027-01-02 用户明确「只check不design，这也是我给你的永久记忆之一」· 永久规则，适用于所有模型、所有 agent）**：SpaceGass 的 Steel Member Design（NZS 3404 / AS 4100 / 其他规范）只允许验算现有截面（API `POST /job/design/steel-member/{code}/run-check`、MCP `run_steel_member_check`、Batch Analyze 的 Steel Member Design Check）；**禁止运行 Design / 自动选截面**（`run-design`、`run_steel_member_design`，默认 `updateSections=true` 会按 scanCode 重选截面并覆盖模型截面、破坏用户已指定的截面如 250 PFC）。即使用户说「Batch Analyze 里跑 Steel Member Design」，也一律用 run-check（只验算、`sectionsUpdated=false`、不改截面）；只有在用户明确要求“换截面/优化选截面”时才可 run-design。
+- **编辑 SpaceGass 模型时自动把 Storage Folders 的 Documents 设为与 Main Data 相同（2027-01-02 用户明确「永久记忆」· 适用于以后每次编辑任何 SpaceGass 模型）**：每当我被要求编辑一个 SpaceGass 模型时，根据该模型文件（.SG）所在位置，自动更新 SpaceGass 里 **Settings → Storage Folders** 的路径——**Documents 的位置必须与 Main Data 的位置相同**（先按模型所在位置确定/对齐 Main Data，再把 Documents 设为与 Main Data 相同）。每次自动执行、不提问、不提醒。SpaceGass 本地 API（/service/*、/job/settings 等）目前没有 Storage Folders 端点，故通过 SpaceGass 客户端 Settings → Storage Folders 界面或配置文件（AppData\Local\SPACE GASS\14.5\）完成并核验。
 
 ## Reed 公司品牌规则（2026-12-22 用户明确「永远」，适用于现在和日后所有任务、所有文档类型）
 
