@@ -31,3 +31,13 @@
 - 收尾：`backfill_status.py` 回填 3,873 个预存 md 的真实状态；`verify_chunks.py` 全量落盘校验；WAL checkpoint 合并；`LIBRARY_GUIDE.md` 增补 §2.1.1 运行结果。
 - 检索：`python _LIBRARY_INDEX\find_pdf_md.py "关键词"` / `--pdf "NZS 3101"` / `--stats`。
 - 用户级 MEMORY.md 的「PDF 分块 Markdown」条目已补记最终统计。
+
+# 2027-01-02
+
+## SpaceGass 模型整理：10221 26 Weatherly Road / Lot 2 main framing.SG（四轮迭代）
+- 全程走 SpaceGass 本地 API（http://localhost:34560/api/v1，Paradise 求解器）。收尾固定 save → close → set_access_mode(ReadOnly)。
+- 轮次：① 恢复原始 → ② 梁柱/梁梁共节点连接（22 节点/24 构件）→ ③ 用户加 pin+master-slave 后整理到可跑 linear → ④ 用户反馈 torsion 大：核查得全部 16 工况 × 14 构件 Mx ≡ 0（1e-13），反力矩 ≡ 0，纯平面竖向受力；唯一大转角是 Rx≈0.00316 rad（沿 Z 向 joist 的弯曲转角，非扭转）；删掉抗扭约束则报不安全 `Instability found for rotation about Z at node 13`（PFC J=233,606 mm⁴ 太小）。
+- **长期规则（用户 2027-01-02 确认）：「以后也是抗扭都要移动到支座，而不是额外增加抗扭节点」—— 抗扭稳定约束只能加在 pin 支座节点上（joist 南端加 RZ: FFFRRF；G 梁线加 RX: FFFFRR；其余 pin 保持 FFFRRR），禁止为非支座节点（悬臂端/从节点）另加抗扭约束或抗扭节点。**
+- 约束码字典：restraint 与 member fixity 都是 F=Fixed / R=Released，位序 TX,TY,TZ,RX,RY,RZ；pin=FFFRRR；仅 RZ 固定=RRRRRF；仅 RX 固定=RRRFRR；pin+RZ=FFFRRF；pin+RX=FFFFRR。
+- 最终模型：16 节点 / 14 构件 / 29 条竖向 UDL；支座 1,15,22=FFFRRR、2=FFFFRR、3,5,7,9=FFFRRF；MS 12→10、13→14（FFFRRR, Global）；linear Completed（DOF 61，16 工况）；buckling AboveUpperLimit。备份 `_rollback/Lot 2 main framing.PIN_READY2.SG`。
+- 项目长期记忆写入 `.workbuddy/memory/MEMORY.md`（此前为空），当日流水在 `.workbuddy/memory/2027-01-02.md`。
