@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2027-01-02 14:47 (GMT+13)** · 增量更新（新增永久规则：钢构件设计只 Check 不 Design）
+> 最近同步：**2027-01-02 14:56 (GMT+13)** · 增量更新（WorkBuddy 任务完成提示音改造 wb_task_notify 记录）
 
 ## 文件映射 · Source Mapping
 

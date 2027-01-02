@@ -49,3 +49,10 @@
 - 坑：`PATCH /job/structure/sections/{id}` 改尺寸会使截面变 source=User 丢 shape；`PUT /job/structure/sections/{id}/library` 可恢复 Library。`run-check` 只验算不改截面；`run-design` 会选新截面并默认覆盖 model sections（本轮未跑）。
 - 保存（60868 bytes，含 static+buckling+design 结果）；备份 `_rollback/Lot 2 main framing.DESIGN_NZS3404.SG`；close + ReadOnly。
 - **永久规则确认（2027-01-02）：「只check不design」** —— SpaceGass 钢构件设计只用 `run-check`（MCP `run_steel_member_check`），禁止 `run-design`（会重选截面并覆盖用户设定截面）；已写入用户级与项目级 MEMORY.md。
+
+## WorkBuddy 任务完成提示音改造（wb_task_notify）
+- 机制发现：WorkBuddy 主进程 `showTaskNotification()` 在窗口聚焦时直接返回 false（不弹通知不播提示音）；失焦时 Electron Notification(silent) + 渲染进程 `tip-sound:play` 播 `assets/sounds/<style>.wav`；本机 `PushNotifications\ToastEnabled=0` 使 Toast 以 HRESULT 0x803E0114 失败。偏好 `global/preferences.json → tipSoundStyle=playful` 已是灵动。
+- 交付：`wb_task_notify/`（`wb_task_notify.py` 尾随 `~/.workbuddy/logs/main.log` 的 `[TaskNotify] completed:`，winmm PlaySound + UpdateLayeredWindow 置顶/穿透/不抢焦点卡片；`config.json`、`sounds/*.wav`、README）。
+- 声音策略 auto：focused=true → 本进程补播；focused=false 且 sent=true → 仅弹卡片避免与内置叠播；sent=false → 补播。
+- 常驻：任务计划 `WorkBuddyTaskNotify`（登录触发，pythonw --daemon，Hidden）。控制命令：`--test 5` / `--status` / `--stop`。
+- 未改动 Windows 声音方案与通知设置。
