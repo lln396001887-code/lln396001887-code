@@ -62,3 +62,11 @@
 - 新规则：完成任务后不再自动打开资源管理器文件夹、也不弹 present_files 预览，只在回复正文给出产物完整路径；仅当用户当次明确说「打开文件夹 / 给我看看」才打开。
 - 已同步修订 user-level `MEMORY.md` §全局交付规则、Design Feature Report 步骤 7、`memory/README.md` 习惯索引。
 - **永久规则（2027-01-02）：编辑 SpaceGass 模型时自动对齐 Storage Folders** —— 每次编辑模型，按模型文件位置自动把 SpaceGass Settings → Storage Folders 的 Documents 设为与 Main Data 相同；SpaceGass API 无此端点，走 GUI/配置（AppData\Local\SPACE GASS\14.5\）。
+
+
+## SpaceGass Storage Folders 规则实测通过（2027-01-02 17:26）
+- 用户解决 license 后实测 `Lot 2 main framing.SG`：`SpaceGass API` 计划任务原为 Disabled → Enable + Start 后 127.0.0.1:34560 恢复（SpaceGassAPI.exe pid 27252）。
+- `GET /file/status?filePath=…` 显示 Locked（GUI 强杀残留锁）→ `POST /job/open {"filePath":…,"forceOption":"OpenPreviousSaved"}` 成功；模型 md5 6472b6668e9c3fda6f6a25f6d0ace26b（65022 B）不变。核验 nodes16/members14/sections12/groups9。
+- `SG.INI` r1(Main data)=r19(Documents)=`E://Reed Design Master folder\10221 26 Weatherly Road\001 Structural Design`（equal=True）→ Storage Folders Documents = Main Data 生效。
+- close → set_access_mode ReadOnly → /license/status isLicensed=true, activeModules=[], isJobOpen=false。
+- 经验：单席位 TitanCloud 不可同时开 SGCore GUI 与 SpaceGassAPI（403 Core License Unavailable / AllSeatsInUse）；`JobForceAccessOption` = None / OpenPreviousSaved / OpenUnsavedMostRecent。

@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2027-01-02 14:58 (GMT+13)** · 增量更新（新增 SpaceGass 规则：每次编辑模型自动对齐 Storage Folders，Documents = Main Data）
+> 最近同步：**2027-01-02 17:27 (GMT+13)** · 增量更新（SpaceGass Storage Folders 规则实测通过：Lot 2 main framing.SG 打开/核验/关闭正常，SG.INI Documents = Main Data；补充 file/status + forceOption 与单席位 license 经验）
 
 ## 文件映射 · Source Mapping
 
