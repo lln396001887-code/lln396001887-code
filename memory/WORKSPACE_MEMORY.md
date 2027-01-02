@@ -41,3 +41,10 @@
 - 约束码字典：restraint 与 member fixity 都是 F=Fixed / R=Released，位序 TX,TY,TZ,RX,RY,RZ；pin=FFFRRR；仅 RZ 固定=RRRRRF；仅 RX 固定=RRRFRR；pin+RZ=FFFRRF；pin+RX=FFFFRR。
 - 最终模型：16 节点 / 14 构件 / 29 条竖向 UDL；支座 1,15,22=FFFRRR、2=FFFFRR、3,5,7,9=FFFRRF；MS 12→10、13→14（FFFRRR, Global）；linear Completed（DOF 61，16 工况）；buckling AboveUpperLimit。备份 `_rollback/Lot 2 main framing.PIN_READY2.SG`。
 - 项目长期记忆写入 `.workbuddy/memory/MEMORY.md`（此前为空），当日流水在 `.workbuddy/memory/2027-01-02.md`。
+
+## SpaceGass 10221 Lot 2 main framing — 第五轮：250 PFC 统一 + 设计分组 + Batch Analyze
+- 用户把相同连续梁改为同一 section number（m1=2；m2,m20=100；m3,m21=101；m4,m22=102；m5,m23=103；m9,m10=104；m8=105；m6=106；m7=107；全部 material=1 STEEL）。section 100–107 原缺失 → 用 `POST /job/structure/sections/library/bulk`（id=100..107, library=Aust300, name="250 PFC"）补齐，number 未改。
+- 按 section number 建 9 个 steel design group（G1…G9，`POST /job/design/steel-members`，members 逗号分隔），settings.groups="1-9"。
+- Batch Analyze（API）：linear Completed；buckling Completed（Paradise/SigncountEigensolver，LC1/2/5 AboveUpperLimit）；NZS3404 Steel Member Design Check Completed → 9/9 Passed、0 Failed（均为 PassedWithWarnings，最小 loadFactor 2.62 @G5 LC20；最大 140.8 @G7 shear）。
+- 坑：`PATCH /job/structure/sections/{id}` 改尺寸会使截面变 source=User 丢 shape；`PUT /job/structure/sections/{id}/library` 可恢复 Library。`run-check` 只验算不改截面；`run-design` 会选新截面并默认覆盖 model sections（本轮未跑）。
+- 保存（60868 bytes，含 static+buckling+design 结果）；备份 `_rollback/Lot 2 main framing.DESIGN_NZS3404.SG`；close + ReadOnly。
