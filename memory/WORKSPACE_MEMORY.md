@@ -56,3 +56,8 @@
 - 声音策略 auto：focused=true → 本进程补播；focused=false 且 sent=true → 仅弹卡片避免与内置叠播；sent=false → 补播。
 - 常驻：任务计划 `WorkBuddyTaskNotify`（登录触发，pythonw --daemon，Hidden）。控制命令：`--test 5` / `--status` / `--stop`。
 - 未改动 Windows 声音方案与通知设置。
+
+## 交付规则修订：取消任务完成后自动打开产物文件夹（2027-01-02 用户明确）
+- 用户原话：「我现在不希望你每次完成任务之后，都给我打开完成任务之后的文件夹了」。
+- 新规则：完成任务后不再自动打开资源管理器文件夹、也不弹 present_files 预览，只在回复正文给出产物完整路径；仅当用户当次明确说「打开文件夹 / 给我看看」才打开。
+- 已同步修订 user-level `MEMORY.md` §全局交付规则、Design Feature Report 步骤 7、`memory/README.md` 习惯索引。

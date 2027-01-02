@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2027-01-02 14:56 (GMT+13)** · 增量更新（WorkBuddy 任务完成提示音改造 wb_task_notify 记录）
+> 最近同步：**2027-01-02 14:58 (GMT+13)** · 规则修订（取消任务完成后自动打开产物文件夹，交付改为正文给完整路径）
 
 ## 文件映射 · Source Mapping
 
@@ -26,7 +26,7 @@
 
 ## 覆盖习惯清单 · Habits Index（详见 USER_MEMORY.md）
 
-- 全局交付：禁 preview，用 explorer.exe 打开产物文件夹；Reed logo 永远右上角
+- 全局交付：禁 preview、禁自动打开产物文件夹，仅在回复正文给完整路径（2027-01-02 修订）；Reed logo 永远右上角
 - 公司品牌色号与 header logo 右对齐、letter 体例、签名与资质
 - 工程资料库先查后答、自动扩充重建索引
 - PDF 去水印 / 品牌名替换 / 转 Word / 解锁归档

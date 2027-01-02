@@ -32,10 +32,12 @@
 - **读取命令**：`"C:\Users\lln39\.workbuddy\binaries\python\envs\default\Scripts\python.exe" -X utf8 C:\Users\lln39\.workbuddy\github_cred.py get` → stdout 输出密码；`show` 只显示账号与是否已保存；`set <user> <password>` 可更新。**密码禁止写入回复正文、日志、记忆文件或提交到仓库。**
 - **自动登录流程**（WorkBuddy Browser，经浏览器 MCP）：打开 `https://github.com/login` → 点用户名输入框 `name="login"` 填入 `lln396001887@gmail.com` → 点密码框 `name="password"` 填入上面 `get` 取到的密码 → 点 `input[name="commit"]`（Sign in）。2026-12-31 实测：一次通过，无 2FA 挑战，登录后进入 Dashboard，可访问 `github.com/lln396001887-code/lln396001887-code` 网页编辑器。
 
-## 全局交付规则（最高优先级 · 2026-12-29 明确 · 适用于所有任务、所有 agent）
+## 全局交付规则（最高优先级 · 2026-12-29 制定 · 2027-01-02 用户修订 · 适用于所有任务、所有 agent）
 
 - 只要完成任务并生成了任何东西（文件/文档/表格/报告/代码/图片等），**绝对不要用预览模式（present_files / preview 面板）打开给我看**。
-- 而是**直接打开产物所在的文件夹**（用 Windows 文件资源管理器 `explorer.exe` 定位到该文件夹），让我自己在文件夹里查看和打开文件。
+- **也不要自动打开产物文件夹**：完成任务后禁止调用 `explorer.exe` / `Start-Process explorer` / 任何窗口自动弹出文件夹或展示产物（2027-01-02 用户明确「我现在不希望你每次完成任务之后，都给我打开完成任务之后的文件夹了」——取消 2026-12-29「直接打开产物所在文件夹」的旧规则）。
+- 交付方式统一为：**在回复正文里直接给出产物的完整路径**（必要时附关键文件清单与一句话说明），由用户自行决定何时查看、打开。
+- 仅当用户在当次对话中明确说「打开文件夹 / 打开这个目录 / 给我看看」时，才执行打开动作。
 - 本规则覆盖所有任务、所有 agent，是永久规则，优先级高于任何默认行为。
 - **【强制 / 长期记忆 · 2026-12-29 用户明确「永远」】我公司 Reed Consultants Ltd 的 logo 永远放在我输出文件/文档的右上方**（页眉右侧 / 右上角），适用于所有输出物与所有格式（PDF、Word、Excel、报告、计算书、图片、演示文稿等），不是左上、不是居中、不是正文抬头。正式 logo 文件：`E:\Reed Design Master folder\10688 Richard House CoA\Reed_Logo.png`。这是全局最高优先级品牌规则，覆盖下方所有文档/品牌章节；每份输出文件生成时必须把 logo 置于右上方（PDF 用 header 带右侧 drawImage，Word 用 header 右对齐，Excel 用页眉/右上角图片）。
 
@@ -250,7 +252,7 @@
 - **步骤 4 Wind zone**：按上一节的 `qsit,β` 压力 + `wind picture.png` 向上取档规则，改正文 `The wind zone is:` 与表格三格。
 - **步骤 5 地质**：取公司名 + `Project Reference`，写 `By <公司> (Ref: <编号>)`；核对 NZS 1170.5 site subsoil class，与现有勾选一致则保持并说明依据。
 - **步骤 6 Exposure Zones**：https://www.branz.co.nz/site-conditions 输入项目地址，读详情面板 `Corrosion zone`，勾选同名 Zone B/C/D。
-- **步骤 7 交付**：`save_file` → 确定性校验（旧值 0 处 / 新值计数 / 结构对比：段落、表格、行、图片、页脚）→ `present_files` 打开成品 → 汇报做了什么、口径判定、待人工审核项。
+- **步骤 7 交付**：`save_file` → 确定性校验（旧值 0 处 / 新值计数 / 结构对比：段落、表格、行、图片、页脚）→ 汇报做了什么、口径判定、待人工审核项，并给出成品完整路径（**不弹 `present_files` 预览、不自动打开文件夹**，按全局交付规则）。
 - **口径铁律**：wind zone 以 `qsit,β` 压力为准，不采用 BRANZ 地图的 Wind zones；地质字段只按 `009 Geotech` 实际报告取值，不推测；原文件保留在 `_rollback\`。
 - **已验证样例（2026-12-26）**：`10222 138A Paritai Drive` → Extra High (EH) 55/1.82、LandTech Consulting Ltd (LTA21455)、subsoil Class C、Corrosion zone Zone D。
 - **无现成 DFR 时（2026-12-30 10221 实测）**：若 `001 Structural Design` 只有 `wind_reed.pdf` 没有 DFR，用最近一份已交付的 DFR（当前为 10222）复制为 `<JobNo>_Design Feature Report for <Address>.docx`，替换全部项目标识与技术字段；母版里的项目专属技术表（Vertical Loads、Scope of Work 勾选、Proprietary 勾选）原样沿用并在报告里列为待人工复核项；Client 取建筑图 `CLIENT` 字段与地质报告 `Client` 合并（如 Emily & David + Hua (David) HU → Emily & David Hu）。
