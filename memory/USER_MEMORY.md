@@ -197,9 +197,10 @@
 - **实现方案（已验证，2026-12-13 lot 4 foundation 模型）**：
   - member release：连续梁端点 = `FFFFRR`（完全铰接，释放 RY+RZ，端部弯矩=0）；连续梁内部节点 = `FFFFFF`（刚接）。
   - 支座 restraint 分类：**中间支座**（连续梁内部节点）= `FFFRRR`（竖向支撑，释放所有转动）；**端点支座** = `FFFFRF`（约束出平面 RX/RZ，释放面内 RY）。
-  - 失稳处理：完全铰接会导致无支座梁-梁交汇节点绕水平轴失稳，需给这类节点加出平面转动约束（如 `FFRFRR` 约束 RX），这是用户授权的「为了模型稳定性可以施加的 moment restraint」。
-  - 验证标准：连续梁端点 mz=0 且 my=0；支座反力弯矩 mx/mz ≈ 0；linear + buckling 分析均通过。
-- **坐标系备忘**：SpaceGass 全局坐标 X/Z 水平、Y 竖直（verticalAxis=YAxis）。restraint code 6 位 = TX TY TZ RX RY RZ。member release 释放 RY（第5位）→ my=0；释放 RZ（第6位）→ mz=0。竖向荷载下 mz 是竖向弯矩、my 是水平弯矩。
+  - 失稳处理（**2027-01-02 用户收紧规则，取代旧的「加节点约束」做法**）：**抗扭/稳定用的转动约束必须加在既有支座节点上（例如 joist 南端 pin 加 RZ = `FFFRRF`、G 梁线 pin 加 RX = `FFFFRR`），绝不允许为了消除扭转机构而在非支座的空白节点/悬臂端/从节点另外增加抗扭约束或抗扭节点。** 用户原话：「以后也是抗扭都要移动到支座，而不是额外增加抗扭节点」。
+  - 验证标准：连续梁端点 mz=0 且 my=0；支座反力弯矩 mx/mz ≈ 0；linear + buckling 分析均通过；扭转 Mx ≈ 0（端力 + 中间力都查）。
+- **坐标系备忘**：SpaceGass 全局坐标 X/Z 水平、Y 竖直（verticalAxis=YAxis）。restraint code 6 位 = TX TY TZ RX RY RZ；**restraint 与 member fixity 都是 F=Fixed、R=Released**（pin = `FFFRRR`；仅 RZ 固定 = `RRRRRF`；仅 RX 固定 = `RRRFRR`；pin+RZ = `FFFRRF`；pin+RX = `FFFFRR`）。member release 释放 RY（第5位）→ my=0；释放 RZ（第6位）→ mz=0。竖向荷载下 mz 是竖向弯矩、my 是水平弯矩。
+- **读结果判扭转**：`member-end-forces` 的 mx = 局部 x（杆轴）扭矩；沿 Z 的 joist 的扭转是绕 Z（Rz）、Rx 只是弯曲转角；沿 X 的梁才是 Rx=扭转。不要把弯曲转角当扭转，先查 mx 全工况是否恒为 0 再定论。
 
 ## Reed 公司品牌规则（2026-12-22 用户明确「永远」，适用于现在和日后所有任务、所有文档类型）
 

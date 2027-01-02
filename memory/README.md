@@ -5,7 +5,7 @@
 # 记忆与习惯档案 · Memory & Habits Archive
 
 > 权威同步：`~/.workbuddy/.../MEMORY.md` 等本地记忆源一旦变更，即同步至此目录，线上与本地逐字一致。
-> 最近同步：**2027-01-01 23:28 (GMT+13)** · 增量更新（WORKSPACE_MEMORY 补入 2026-12-29 markitdown/资料库索引 与 2027-01-01 PDF 分块 Markdown 转换日志）
+> 最近同步：**2027-01-02 14:28 (GMT+13)** · 增量更新（SpaceGass 对抗扭约束新规：抗扭只能移到支座、禁止另加抗扭节点；追加 2027-01-02 SpaceGass 四轮迭代工作日志）
 
 ## 文件映射 · Source Mapping
 
