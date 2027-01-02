@@ -48,3 +48,4 @@
 - Batch Analyze（API）：linear Completed；buckling Completed（Paradise/SigncountEigensolver，LC1/2/5 AboveUpperLimit）；NZS3404 Steel Member Design Check Completed → 9/9 Passed、0 Failed（均为 PassedWithWarnings，最小 loadFactor 2.62 @G5 LC20；最大 140.8 @G7 shear）。
 - 坑：`PATCH /job/structure/sections/{id}` 改尺寸会使截面变 source=User 丢 shape；`PUT /job/structure/sections/{id}/library` 可恢复 Library。`run-check` 只验算不改截面；`run-design` 会选新截面并默认覆盖 model sections（本轮未跑）。
 - 保存（60868 bytes，含 static+buckling+design 结果）；备份 `_rollback/Lot 2 main framing.DESIGN_NZS3404.SG`；close + ReadOnly。
+- **永久规则确认（2027-01-02）：「只check不design」** —— SpaceGass 钢构件设计只用 `run-check`（MCP `run_steel_member_check`），禁止 `run-design`（会重选截面并覆盖用户设定截面）；已写入用户级与项目级 MEMORY.md。
